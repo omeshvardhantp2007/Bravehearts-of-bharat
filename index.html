@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bravehearts of Bharat Facts</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      /* New background image without names */
+      background-image: url('https://user-gen-media-assets.s3.amazonaws.com/seedream_images/5057ab6e-737b-4b9c-9b88-e0a12c40e0fb.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 1;
+    }
+    .card {
+      text-align: center;
+      padding: 40px 32px;
+      border-radius: 24px;
+      background: rgba(31, 41, 55, 0.95);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      max-width: 750px;
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255,255,255,0.15);
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, #fbbf24, #f59e0b, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    #sentence {
+      font-size: 1.35rem;
+      font-style: italic;
+      margin-bottom: 28px;
+      line-height: 1.7;
+      padding: 24px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      border-left: 5px solid #3b82f6;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    button {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+      color: white;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.5);
+    }
+    @media (max-width: 600px) {
+      .card {
+        padding: 30px 24px;
+        margin: 10px;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      #sentence {
+        font-size: 1.2rem;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Bravehearts of Bharat</h1>
+    <p id="sentence"></p>
+    <button onclick="showRandomSentence()">New Fact</button>
+  </div>
+
+  <script>
+    const sentences = [
+      "Lalitaditya Muktapida conquered regions from Afghanistan to Bengal, building Kashmir as a golden era empire.",
+      "Rajaraja Chola's navy dominated the Indian Ocean, reaching as far as Indonesia and Malaysia.",
+      "Rani Naiki Devi personally led 30,000 cavalry to crush Muhammad Ghori's invasion at Kayadara.",
+      "Rani Rudrama Devi was the first woman to rule Kakatiya kingdom as a crowned sovereign queen.",
+      "Maharana Kumbha built 32 forts and wrote treatises on music, architecture, and warfare.",
+      "Rani Abbakka Chowta defeated Portuguese forces 7 times, earning the title 'Fearless Queen'.",
+      "Chand Bibi defended Ahmednagar fort for 5 months against Akbar's massive Mughal army.",
+      "Lachit Barphukan built 100+ boats overnight to win the Battle of Saraighat against Mughals.",
+      "Kanhoji Angre captured 8 British ships and controlled 300 miles of Konkan coastline.",
+      "Banda Singh Bahadur abolished zamindari system, redistributing land to poor Sikh peasants.",
+      "Martanda Varma defeated Dutch East India Company at Colachel, making Travancore a regional power.",
+      "Devi Ahilya Bai Holkar rebuilt Kashi Vishwanath temple and 100+ pilgrimage sites across India.",
+      "Velu Nachiyar created India's first women's army and used suicide bomb squads against British.",
+      "Begum Hazrat Mahal led 1857 revolt in Lucknow, ruling Awadh as regent for her young son.",
+      "Rani Naiki Devi's victory at Kayadara delayed Muslim invasions of Gujarat by 20 years.",
+      "Rajaraja Chola's Brihadisvara Temple weighs 80 tons per stone in its massive vimana.",
+      "Lachit Barphukan declared 'My country comes before my God' before Saraighat battle.",
+      "Rani Rudrama Devi fought with sword in hand, disguised as male warrior Rudra Deva.",
+      "Kanhoji Angre's guerrilla navy made Konkan coast a nightmare for European trading ships.",
+      "Banda Singh Bahadur minted independent coins and established Khalsa rule in Punjab.",
+      "Martanda Varma's modernized army used flintlock muskets and disciplined infantry tactics.",
+      "Devi Ahilya Holkar traveled incognito across India to personally oversee temple reconstructions.",
+      "Rani Abbakka used scorched earth tactics to deny Portuguese control of Ullal's spice trade."
+    ];
+
+    function showRandomSentence() {
+      const index = Math.floor(Math.random() * sentences.length);
+      document.getElementById("sentence").textContent = sentences[index];
+    }
+
+    // Show one fact when the page loads
+    showRandomSentence();
+  </script>
+</body>
+</html>
